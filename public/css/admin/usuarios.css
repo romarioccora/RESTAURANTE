@@ -1,0 +1,298 @@
+/* ==========================================
+   RESTAURANTE QR - MÓDULO USUARIOS
+========================================== */
+
+/* ENCABEZADO */
+
+.encabezado-usuarios {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.encabezado-usuarios h2 {
+    font-size: 24px;
+}
+
+.encabezado-usuarios p {
+    font-size: 13px;
+    color: var(--gris);
+    margin-top: 5px;
+}
+
+/* BOTONES */
+
+.boton-primario {
+    background: var(--naranja);
+    color: var(--blanco);
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.boton-primario:hover {
+    background: var(--naranja-oscuro);
+}
+
+.boton-secundario {
+    background: var(--blanco);
+    color: var(--gris);
+    border: 1px solid var(--gris-claro);
+    padding: 12px 18px;
+    border-radius: 10px;
+}
+
+/* BÚSQUEDA */
+
+.barra-busqueda-usuarios {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: var(--blanco);
+    padding: 20px;
+    border-radius: var(--radio);
+    margin-bottom: 20px;
+    box-shadow: var(--sombra);
+}
+
+.barra-busqueda-usuarios input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--gris-claro);
+    border-radius: 10px;
+    outline: none;
+}
+
+.barra-busqueda-usuarios input:focus {
+    border-color: var(--naranja);
+}
+
+/* TABLA */
+
+.contenedor-tabla-usuarios {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    overflow-x: auto;
+}
+
+.tabla-usuarios {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.tabla-usuarios th {
+    text-align: left;
+    padding: 18px;
+    font-size: 12px;
+    color: var(--gris);
+    background: #fafafa;
+    border-bottom: 1px solid var(--gris-claro);
+}
+
+.tabla-usuarios td {
+    padding: 18px;
+    border-bottom: 1px solid var(--gris-claro);
+    font-size: 13px;
+}
+
+.tabla-usuarios tbody tr:hover {
+    background: #fafafa;
+}
+
+/* USUARIO */
+
+.usuario-tabla {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar-usuario-tabla {
+    width: 40px;
+    height: 40px;
+    background: var(--naranja-claro);
+    color: var(--naranja);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.usuario-tabla strong {
+    display: block;
+}
+
+.usuario-tabla small {
+    color: var(--gris);
+}
+
+/* ROLES */
+
+.etiqueta-rol {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.etiqueta-rol.administrador {
+    background: #ffedd5;
+    color: var(--naranja-oscuro);
+}
+
+.etiqueta-rol.mozo {
+    background: #dbeafe;
+    color: var(--azul);
+}
+
+.etiqueta-rol.cocina {
+    background: #dcfce7;
+    color: var(--verde);
+}
+
+/* ESTADOS */
+
+.estado-usuario {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.estado-usuario.activo {
+    background: #dcfce7;
+    color: var(--verde);
+}
+
+.estado-usuario.inactivo {
+    background: #fee2e2;
+    color: var(--rojo);
+}
+
+/* ACCIONES */
+
+.acciones-usuario {
+    display: flex;
+    gap: 8px;
+}
+
+.boton-accion-usuario {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 8px;
+    background: var(--fondo);
+    color: var(--gris);
+    transition: 0.2s;
+}
+
+.boton-accion-usuario:hover {
+    background: var(--naranja-claro);
+    color: var(--naranja);
+}
+
+/* MODAL */
+
+.modal-usuario {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 20px;
+}
+
+.contenido-modal-usuario {
+    width: 100%;
+    max-width: 500px;
+    background: var(--blanco);
+    border-radius: 16px;
+    padding: 30px;
+}
+
+.encabezado-modal-usuario {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.encabezado-modal-usuario h3 {
+    font-size: 20px;
+}
+
+.boton-cerrar-modal-usuario {
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    color: var(--gris);
+}
+
+/* FORMULARIO */
+
+.formulario-usuario {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.grupo-formulario-usuario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.grupo-formulario-usuario label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.grupo-formulario-usuario input,
+.grupo-formulario-usuario select {
+    padding: 12px;
+    border: 1px solid var(--gris-claro);
+    border-radius: 10px;
+    outline: none;
+}
+
+.grupo-formulario-usuario input:focus,
+.grupo-formulario-usuario select:focus {
+    border-color: var(--naranja);
+}
+
+.botones-formulario-usuario {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .encabezado-usuarios {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .barra-busqueda-usuarios {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contenido-modal-usuario {
+        padding: 20px;
+    }
+}

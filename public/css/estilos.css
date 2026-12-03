@@ -1,0 +1,488 @@
+
+/* =========================================
+   VARIABLES GENERALES
+========================================= */
+
+:root {
+    --naranja: #ff6b00;
+    --naranja-hover: #e85f00;
+    --naranja-claro: #fff1e6;
+
+    --blanco: #ffffff;
+    --fondo: #f5f6f8;
+
+    --texto: #252525;
+    --texto-secundario: #858585;
+
+    --borde: #e8e8e8;
+
+    --sombra: 0 15px 45px rgba(0, 0, 0, 0.07);
+}
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    min-height: 100vh;
+}
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+.contenedor-login {
+    min-height: 100vh;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    padding: 30px;
+    gap: 30px;
+}
+
+/* =========================================
+   BANNER DEL RESTAURANTE
+========================================= */
+
+.banner-login {
+    background: linear-gradient(
+        145deg,
+        #ff914d 0%,
+        #ff6b00 50%,
+        #e95700 100%
+    );
+
+    border-radius: 24px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    color: var(--blanco);
+
+    padding: 40px;
+
+    position: relative;
+    overflow: hidden;
+
+    text-align: center;
+}
+
+/* Círculos decorativos */
+
+.banner-login::before,
+.banner-login::after {
+    content: "";
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.banner-login::before {
+    width: 350px;
+    height: 350px;
+
+    top: -130px;
+    right: -100px;
+}
+
+.banner-login::after {
+    width: 280px;
+    height: 280px;
+
+    bottom: -120px;
+    left: -90px;
+}
+
+/* Marca */
+
+.marca-restaurante {
+    position: relative;
+    z-index: 1;
+}
+
+.icono-restaurante {
+    font-size: 85px;
+    margin-bottom: 20px;
+
+    filter: drop-shadow(
+        0 8px 12px rgba(0, 0, 0, 0.12)
+    );
+}
+
+.marca-restaurante h1 {
+    font-size: 43px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.marca-restaurante h1 span {
+    color: #ffe1c9;
+}
+
+.marca-restaurante p {
+    margin-top: 16px;
+
+    font-size: 16px;
+    opacity: 0.95;
+}
+
+.pie-banner {
+    position: absolute;
+
+    bottom: 35px;
+
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* =========================================
+   CONTENIDO DEL LOGIN
+========================================= */
+
+.contenido-login {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+}
+
+.formulario-login {
+    background: var(--blanco);
+
+    width: 100%;
+    max-width: 440px;
+
+    padding: 45px 40px;
+
+    border-radius: 20px;
+
+    box-shadow: var(--sombra);
+
+    border: 1px solid rgba(0, 0, 0, 0.025);
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.encabezado-login {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.etiqueta-login {
+    display: inline-block;
+
+    background: var(--naranja-claro);
+    color: var(--naranja);
+
+    padding: 7px 13px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    margin-bottom: 17px;
+}
+
+.encabezado-login h2 {
+    font-size: 30px;
+    font-weight: 800;
+
+    margin-bottom: 10px;
+}
+
+.encabezado-login p {
+    font-size: 14px;
+    color: var(--texto-secundario);
+}
+
+/* =========================================
+   CAMPOS DEL FORMULARIO
+========================================= */
+
+.grupo-formulario {
+    margin-bottom: 23px;
+}
+
+.grupo-formulario label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.grupo-formulario input {
+    width: 100%;
+    height: 51px;
+
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+
+    padding: 0 15px;
+
+    font-size: 14px;
+    color: var(--texto);
+
+    background: #fafafa;
+
+    outline: none;
+
+    transition: all 0.25s ease;
+}
+
+.grupo-formulario input::placeholder {
+    color: #b5b5b5;
+}
+
+.grupo-formulario input:focus {
+    border-color: var(--naranja);
+
+    background: var(--blanco);
+
+    box-shadow: 0 0 0 4px
+        rgba(255, 107, 0, 0.10);
+}
+
+/* =========================================
+   CONTRASEÑA
+========================================= */
+
+.contenedor-contrasena {
+    display: flex;
+    align-items: center;
+
+    position: relative;
+}
+
+.contenedor-contrasena input {
+    padding-right: 75px;
+}
+
+.boton-alternar-contrasena {
+    position: absolute;
+    right: 14px;
+
+    border: none;
+    background: transparent;
+
+    color: var(--naranja);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.boton-alternar-contrasena:hover {
+    color: var(--naranja-hover);
+}
+
+/* =========================================
+   BOTÓN DE INICIO DE SESIÓN
+========================================= */
+
+.boton-login {
+    width: 100%;
+    height: 51px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #ff8129,
+        #ff6b00
+    );
+
+    color: var(--blanco);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+
+    margin-top: 5px;
+}
+
+.boton-login:hover {
+    background: var(--naranja-hover);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 18px
+        rgba(255, 107, 0, 0.23);
+}
+
+.boton-login:active {
+    transform: translateY(0);
+}
+
+.boton-login:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =========================================
+   MENSAJES
+========================================= */
+
+.mensaje-login {
+    min-height: 18px;
+
+    margin-top: 15px;
+
+    font-size: 13px;
+    text-align: center;
+
+    line-height: 1.5;
+}
+
+/* =========================================
+   PIE DEL FORMULARIO
+========================================= */
+
+.pie-login {
+    border-top: 1px solid var(--borde);
+
+    margin-top: 27px;
+    padding-top: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    text-align: center;
+
+    color: var(--texto-secundario);
+    font-size: 11px;
+}
+
+/* =========================================
+   DISEÑO RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+
+    .contenedor-login {
+        grid-template-columns: 1fr;
+
+        padding: 22px;
+        gap: 20px;
+    }
+
+    .banner-login {
+        min-height: 260px;
+    }
+
+    .icono-restaurante {
+        font-size: 60px;
+    }
+
+    .marca-restaurante h1 {
+        font-size: 34px;
+    }
+
+    .pie-banner {
+        display: none;
+    }
+
+    .contenido-login {
+        padding: 10px;
+    }
+}
+
+/* =========================================
+   MÓVILES
+========================================= */
+
+@media (max-width: 480px) {
+
+    .contenedor-login {
+        padding: 12px;
+        gap: 15px;
+    }
+
+    .banner-login {
+        min-height: 190px;
+        border-radius: 16px;
+    }
+
+    .icono-restaurante {
+        font-size: 45px;
+        margin-bottom: 10px;
+    }
+
+    .marca-restaurante h1 {
+        font-size: 28px;
+    }
+
+    .marca-restaurante p {
+        font-size: 13px;
+        margin-top: 9px;
+    }
+
+    .formulario-login {
+        padding: 32px 23px;
+        border-radius: 16px;
+    }
+
+    .encabezado-login h2 {
+        font-size: 26px;
+    }
+
+    .contenido-login {
+        padding: 5px;
+    }
+}
+
+
+
+/* RESTAURANT RM · LOGIN FINAL */
+:root{--naranja:#e94b2c;--naranja-hover:#c9361d;--naranja-claro:#fff0eb;--fondo:#faf8f6;--texto:#282421;--texto-secundario:#827a74;--borde:#eee4df;--sombra:0 18px 55px rgba(70,35,20,.10)}
+body{background:#faf8f6;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.contenedor-login{max-width:1440px;margin:auto;min-height:100vh;padding:28px;gap:28px}
+.banner-login{background:linear-gradient(145deg,#f36b4d 0%,#e94b2c 52%,#bd321d 100%);border-radius:26px;box-shadow:0 20px 50px rgba(190,55,30,.18);position:relative;overflow:hidden}
+.banner-login:after{content:"";position:absolute;width:380px;height:380px;border:1px solid rgba(255,255,255,.16);border-radius:50%;right:-120px;bottom:-150px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
+.marca-restaurante,.pie-banner{position:relative;z-index:1}
+.icono-restaurante{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:18px}
+.marca-restaurante h1{letter-spacing:-1.5px;font-weight:900}
+.contenido-login{display:flex;align-items:center;justify-content:center}
+.formulario-login{width:min(470px,100%);background:#fff;border:1px solid #f0e8e3;border-radius:24px;padding:clamp(26px,4vw,44px);box-shadow:0 18px 55px rgba(50,30,20,.07)}
+.encabezado-login h2{font-size:32px;letter-spacing:-1px;color:#282421}
+.etiqueta-login{color:#d84427;background:#fff0eb;border-radius:99px;padding:7px 12px;font-size:10px;font-weight:900;letter-spacing:1.4px}
+.grupo-formulario label{font-weight:750;color:#4a423d}
+.grupo-formulario input{width:100%;border:1px solid #e8ded8;border-radius:12px;padding:14px;background:#fff}
+.grupo-formulario input:focus{border-color:#e94b2c;box-shadow:0 0 0 4px rgba(233,75,44,.1)}
+.boton-login{width:100%;border:0;border-radius:12px;background:#e94b2c;color:white;padding:14px;font-weight:850;box-shadow:0 8px 18px rgba(233,75,44,.2)}
+.boton-login:hover{background:#c9361d;transform:translateY(-1px)}
+.boton-alternar-contrasena{color:#c9361d;font-weight:800}
+@media(max-width:760px){.contenedor-login{grid-template-columns:1fr;padding:14px;gap:14px}.banner-login{min-height:220px;border-radius:20px}.formulario-login{padding:26px 22px}.contenido-login{padding:10px 0 24px}}

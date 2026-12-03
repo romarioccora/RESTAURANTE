@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Menú digital | Restaurant QR</title>
+    <link rel="stylesheet" href="../css/frontend.css">
+</head>
+<body>
+
+<header class="appbar">
+    <a class="brand" href="#">
+        <span>🍽 Restaurant</span> RM
+        <small>CARTA DIGITAL</small>
+    </a>
+
+    <div class="menu-header-actions">
+        <a class="header-cart" href="carrito.html" id="cartLink" aria-label="Abrir carrito">
+            <span class="header-cart-symbol">🛒</span>
+            <span class="header-cart-label">Mi carrito</span>
+            <b id="cartCount" class="cart-badge">0</b>
+        </a>
+        <div class="userbar">
+            <span class="muted" id="userName"></span>
+            <button class="btn secondary" id="logout" type="button">Salir</button>
+        </div>
+    </div>
+</header>
+
+<main class="container menu-container">
+
+    <section class="menu-tools" aria-label="Buscar productos">
+        <div class="menu-tools-copy">
+            <span class="menu-overline">MENÚ DIGITAL</span>
+            <h1>¿Qué se te antoja hoy?</h1>
+            <p id="tableLabel" class="muted">Explora nuestros platos y bebidas.</p>
+        </div>
+        <label class="menu-search-wrap" for="menuSearch">
+            <span aria-hidden="true">⌕</span>
+            <input id="menuSearch" type="search" placeholder="Buscar platos, bebidas..." autocomplete="off">
+            <kbd>Buscar</kbd>
+        </label>
+    </section>
+
+    <div id="menuNotice" class="menu-status" hidden></div>
+    <div class="category-tabs" id="categories"></div>
+
+    <div class="grid cards" id="products">
+        <div class="card loading">Cargando menú…</div>
+    </div>
+
+    <a class="floating-cart" href="carrito.html" id="floatingCart" aria-label="Ver carrito">
+        <span>🛒</span><b id="floatingCartCount">0</b>
+    </a>
+
+    <!-- ASISTENTE VIRTUAL AURA -->
+    <section class="assistant-box" id="assistantBox"
+        aria-label="Asistente virtual">
+
+        <div class="assistant-head">
+
+            <div>
+                <strong>Asistente del restaurante</strong>
+                <small>Resuelve dudas y recomienda platos</small>
+            </div>
+
+            <div class="assistant-controls">
+                <span class="aura-status">● EN LÍNEA</span>
+
+                <button
+                    type="button"
+                    id="minimizeAssistant"
+                    class="assistant-minimize"
+                    title="Minimizar asistente"
+                    aria-label="Minimizar asistente">
+                    −
+                </button>
+            </div>
+
+        </div>
+
+        <div class="assistant-content" id="assistantContent">
+
+            <div class="assistant-messages" id="assistantMessages">
+                <p class="assistant-welcome">
+                    ¡Hola! Soy Aura 👋<br>Puedo recomendarte platos, resolver dudas y ayudarte con tu pedido.
+                </p>
+            </div>
+
+            <form class="assistant-form" id="assistantForm">
+
+                <input
+                    id="assistantInput"
+                    type="text"
+                    maxlength="1000"
+                    placeholder="¿Qué me recomiendas?"
+                    autocomplete="off"
+                    required>
+
+                <button class="btn" type="submit">
+                    Enviar
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- BOTÓN FLOTANTE PARA ABRIR AURA -->
+<button
+    type="button"
+    id="openAssistant"
+    class="assistant-floating"
+    title="Abrir asistente"
+    aria-label="Abrir asistente">
+    <span>✦</span><small>Aura</small>
+</button>
+
+<footer class="footer-note">
+    Restaurant QR · Sistema de gestión gastronómica
+</footer>
+
+<script src="../js/api.js"></script>
+<script src="../js/menu.js"></script>
+
+</body>
+</html>

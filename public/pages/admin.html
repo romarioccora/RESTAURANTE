@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Restaurant </title>
+
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/admin/admin.css">
+    <link rel="stylesheet" href="../css/admin/dashboard.css">
+    <link rel="stylesheet" href="../css/frontend.css">
+    <link rel="stylesheet" href="../css/admin/frontend-admin.css">
+</head>
+
+<body class="pagina-admin">
+
+    <div class="contenedor-admin">
+
+        <!-- SIDEBAR -->
+        <aside class="barra-lateral" id="barraLateral">
+
+            <div class="marca-admin">
+                <div class="icono-marca">🍽️</div>
+
+                <div>
+                    <h2>Restaurant <span>RM</span></h2>
+                    <small>ADMINISTRACIÓN</small>
+                </div>
+
+                <button type="button" class="boton-cerrar-sidebar" id="cerrarSidebar">
+                    ×
+                </button>
+            </div>
+
+            <div class="perfil-sidebar">
+                <div class="avatar-admin" id="avatarAdministrador">A</div>
+
+                <div>
+                    <strong id="nombreAdministrador">Administrador</strong>
+                    <small>Administrador</small>
+                </div>
+
+                <span class="estado-perfil"></span>
+            </div>
+
+            <!-- NAVEGACIÓN -->
+            <nav class="navegacion-admin">
+
+                <span class="titulo-navegacion">MENÚ PRINCIPAL</span>
+
+                <button type="button" class="enlace-menu activo" data-vista="dashboard">
+                    <span class="icono-menu">▦</span>
+                    <span>Dashboard</span>
+                </button>
+
+                <span class="titulo-navegacion">GESTIÓN DEL RESTAURANTE</span>
+
+                <button type="button" class="enlace-menu" data-vista="usuarios">
+                    <span class="icono-menu">♙</span>
+                    <span>Usuarios</span>
+                </button>
+
+                <button type="button" class="enlace-menu" data-vista="productos">
+                    <span class="icono-menu">▤</span>
+                    <span>Productos</span>
+                </button>
+
+                <button type="button" class="enlace-menu" data-vista="categorias">
+                    <span class="icono-menu">▧</span>
+                    <span>Categorías</span>
+                </button>
+
+                <!-- MESAS Y CÓDIGOS QR -->
+                <button type="button" class="enlace-menu" data-vista="mesas">
+                    <span class="icono-menu">▦</span>
+                    <span>Mesas y códigos QR</span>
+                </button>
+
+                <button type="button" class="enlace-menu" data-vista="pedidos">
+                    <span class="icono-menu">☷</span>
+                    <span>Pedidos</span>
+                </button>
+
+                <button type="button" class="enlace-menu" data-vista="pagos">
+                    <span class="icono-menu">＄</span>
+                    <span>Pagos</span>
+                </button>
+
+                <span class="titulo-navegacion">SISTEMA</span>
+
+                <button type="button" class="enlace-menu" data-vista="reportes">
+                    <span class="icono-menu">▥</span>
+                    <span>Reportes</span>
+                </button>
+
+            </nav>
+
+            <!-- PIE DEL SIDEBAR -->
+            <div class="pie-sidebar">
+
+                <div class="estado-sistema">
+                    <span></span>
+                    Sistema operativo
+                </div>
+
+                <button type="button" id="botonCerrarSesion" class="boton-cerrar-sesion">
+                    ↪ Cerrar sesión
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="contenido-principal">
+
+            <!-- HEADER -->
+            <header class="barra-superior">
+
+                <div class="lado-izquierdo-header">
+
+                    <button type="button" id="abrirSidebar" class="boton-menu-movil">
+                        ☰
+                    </button>
+
+                    <div>
+                        <h1 id="tituloVista">Dashboard</h1>
+
+                        <p id="descripcionVista">
+                            Resumen general de tu restaurante
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="lado-derecho-header">
+
+                    <div class="fecha-header" id="fechaActual"></div>
+
+                    <div class="perfil-header">
+
+                        <div class="avatar-header" id="avatarHeader">A</div>
+
+                        <div>
+                            <strong id="nombreHeader">Administrador</strong>
+                            <small>Administrador</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- CONTENIDO DINÁMICO -->
+            <section id="contenidoVista" class="contenido-vista">
+
+                <!-- DASHBOARD -->
+                <div class="bienvenida-dashboard">
+
+                    <div>
+                        <span class="etiqueta-dashboard">
+                            PANEL DE CONTROL
+                        </span>
+
+                        <h2>
+                            ¡Bienvenido,
+                            <span id="saludoAdministrador">Administrador</span>!
+                        </h2>
+
+                        <p>
+                            Aquí puedes supervisar y administrar
+                            las operaciones de tu restaurante.
+                        </p>
+                    </div>
+
+                    <div class="ilustracion-dashboard">🍽️</div>
+
+                </div>
+
+                <!-- INDICADORES -->
+                <div class="rejilla-indicadores">
+
+                    <article class="tarjeta-indicador">
+                        <div class="indicador-superior">
+                            <span>Usuarios registrados</span>
+                            <span class="icono-indicador naranja">♙</span>
+                        </div>
+
+                        <h3 id="totalUsuarios">--</h3>
+                        <small>Personal del restaurante</small>
+                    </article>
+
+                    <article class="tarjeta-indicador">
+                        <div class="indicador-superior">
+                            <span>Productos</span>
+                            <span class="icono-indicador azul">▤</span>
+                        </div>
+
+                        <h3 id="totalProductos">--</h3>
+                        <small>Productos registrados</small>
+                    </article>
+
+                    <article class="tarjeta-indicador">
+                        <div class="indicador-superior">
+                            <span>Mesas</span>
+                            <span class="icono-indicador verde">▦</span>
+                        </div>
+
+                        <h3 id="totalMesas">--</h3>
+                        <small>Mesas registradas</small>
+                    </article>
+
+                    <article class="tarjeta-indicador">
+                        <div class="indicador-superior">
+                            <span>Pedidos</span>
+                            <span class="icono-indicador morado">☷</span>
+                        </div>
+
+                        <h3 id="totalPedidos">--</h3>
+                        <small>Pedidos registrados</small>
+                    </article>
+
+                </div>
+
+                <!-- PANELES -->
+                <div class="rejilla-dashboard">
+
+                    <section class="panel-dashboard">
+
+                        <div class="encabezado-panel">
+                            <div>
+                                <h3>Actividad del restaurante</h3>
+                                <p>Resumen de operaciones</p>
+                            </div>
+
+                            <span class="etiqueta-periodo">General</span>
+                        </div>
+
+                        <div class="grafico-vacio">
+
+                            <div class="grafico-icono">▥</div>
+
+                            <strong>Estadísticas de actividad</strong>
+
+                            <p>
+                                Aquí mostraremos los gráficos de pedidos,
+                                ventas y actividad del restaurante.
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                    <section class="panel-dashboard">
+
+                        <div class="encabezado-panel">
+                            <div>
+                                <h3>Accesos rápidos</h3>
+                                <p>Acciones frecuentes</p>
+                            </div>
+                        </div>
+
+                        <div class="accesos-rapidos">
+
+                            <button type="button" data-vista="productos">
+                                <span>＋</span>
+                                <div>
+                                    <strong>Productos</strong>
+                                    <small>Administrar menú</small>
+                                </div>
+                            </button>
+
+                            <button type="button" data-vista="usuarios">
+                                <span>♙</span>
+                                <div>
+                                    <strong>Usuarios</strong>
+                                    <small>Administrar personal</small>
+                                </div>
+                            </button>
+
+                            <!-- ACCESO RÁPIDO A MESAS Y QR -->
+                            <button type="button" class="acceso-rapido" data-vista="mesas">
+                                <span>▦</span>
+                                <div>
+                                    <strong>Mesas y QR</strong>
+                                    <small>Gestionar mesas y códigos QR</small>
+                                </div>
+                            </button>
+
+                            <button type="button" data-vista="pedidos">
+                                <span>☷</span>
+                                <div>
+                                    <strong>Pedidos</strong>
+                                    <small>Consultar pedidos</small>
+                                </div>
+                            </button>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- ACTIVIDAD RECIENTE -->
+                <section class="panel-dashboard panel-actividad">
+
+                    <div class="encabezado-panel">
+                        <div>
+                            <h3>Actividad reciente</h3>
+                            <p>Últimos movimientos del sistema</p>
+                        </div>
+                    </div>
+
+                    <div id="actividadReciente" class="lista-actividad">
+
+                        <div class="mensaje-sin-datos">
+                            Cargando actividad reciente...
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="pie-contenido">
+                Restaurant QR © 2026 · Sistema de gestión gastronómica
+            </footer>
+
+        </main>
+
+    </div>
+
+    <div class="fondo-sidebar" id="fondoSidebar"></div>
+
+    <!-- SCRIPTS -->
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin/admin.js"></script>
+    <script src="../js/admin/dashboard.js"></script>
+
+</body>
+</html>

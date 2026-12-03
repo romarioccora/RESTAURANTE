@@ -1,0 +1,737 @@
+
+/* ==========================================
+   RESTAURANTE QR - ADMINISTRADOR
+   Estructura general del panel
+========================================== */
+
+/* VARIABLES GENERALES */
+
+:root {
+    --naranja: #ff6b00;
+    --naranja-hover: #e85f00;
+    --naranja-claro: #fff1e6;
+
+    --blanco: #ffffff;
+    --fondo: #f5f6f8;
+
+    --texto: #252525;
+    --texto-secundario: #858585;
+
+    --borde: #e8e8e8;
+
+    --sombra: 0 15px 45px rgba(0, 0, 0, 0.07);
+}
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.pagina-admin {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* CONTENEDOR GENERAL */
+
+.contenedor-admin {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ==========================================
+   BARRA LATERAL
+========================================== */
+
+.barra-lateral {
+    width: 260px;
+    min-width: 260px;
+
+    background: var(--blanco);
+
+    border-right: 1px solid var(--borde);
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 24px 17px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    height: 100vh;
+    z-index: 100;
+
+    transition: transform 0.3s ease;
+}
+
+/* MARCA */
+
+.marca-admin {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 5px 5px 25px;
+
+    border-bottom: 1px solid var(--borde);
+}
+
+.icono-marca {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 13px;
+
+    background: var(--naranja-claro);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 21.16px;
+
+    flex-shrink: 0;
+}
+
+.marca-admin h2 {
+    font-size: 17.48px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.marca-admin h2 span {
+    color: var(--naranja);
+}
+
+.marca-admin small {
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 9.2px;
+    letter-spacing: 1.3px;
+
+    color: var(--texto-secundario);
+    font-weight: 700;
+}
+
+.boton-cerrar-sidebar {
+    display: none;
+}
+
+/* PERFIL */
+
+.perfil-sidebar {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 20px 5px;
+
+    border-bottom: 1px solid var(--borde);
+
+    position: relative;
+}
+
+.avatar-admin {
+    width: 43px;
+    height: 43px;
+
+    border-radius: 12px;
+
+    background: var(--naranja-claro);
+    color: var(--naranja);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 800;
+    font-size: 15.64px;
+
+    flex-shrink: 0;
+}
+
+.perfil-sidebar strong {
+    display: block;
+
+    font-size: 11.96px;
+    font-weight: 700;
+
+    max-width: 140px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.perfil-sidebar small {
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 10.12px;
+    color: var(--texto-secundario);
+}
+
+.estado-perfil {
+    width: 9px;
+    height: 9px;
+
+    background: #22c55e;
+
+    border-radius: 50%;
+
+    margin-left: auto;
+
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   NAVEGACIÓN
+========================================== */
+
+.navegacion-admin {
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding: 20px 0;
+}
+
+.titulo-navegacion {
+    display: block;
+
+    font-size: 9.2px;
+    font-weight: 800;
+
+    letter-spacing: 1.1px;
+
+    color: #a0a0a0;
+
+    padding: 12px 10px;
+
+    margin-top: 8px;
+}
+
+.enlace-menu {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px 13px;
+
+    margin-bottom: 5px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: transparent;
+
+    color: #666666;
+
+    text-align: left;
+
+    font-size: 11.96px;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+}
+
+.icono-menu {
+    width: 23px;
+    height: 23px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 15.64px;
+
+    flex-shrink: 0;
+}
+
+.enlace-menu:hover {
+    background: #fafafa;
+    color: var(--naranja);
+}
+
+.enlace-menu.activo {
+    background: var(--naranja-claro);
+    color: var(--naranja);
+
+    font-weight: 700;
+}
+
+.enlace-menu.activo .icono-menu {
+    color: var(--naranja);
+}
+
+/* ==========================================
+   PIE DEL SIDEBAR
+========================================== */
+
+.pie-sidebar {
+    padding-top: 15px;
+
+    border-top: 1px solid var(--borde);
+}
+
+.estado-sistema {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 10px 5px;
+
+    font-size: 10.12px;
+    color: var(--texto-secundario);
+}
+
+.estado-sistema span {
+    width: 8px;
+    height: 8px;
+
+    background: #22c55e;
+
+    border-radius: 50%;
+}
+
+.boton-cerrar-sesion {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+
+    background: var(--blanco);
+
+    color: #666666;
+
+    font-size: 11.04px;
+    font-weight: 700;
+
+    text-align: left;
+
+    transition: all 0.2s ease;
+}
+
+.boton-cerrar-sesion:hover {
+    background: #fff1e6;
+    color: var(--naranja);
+
+    border-color: #ffd5b5;
+}
+
+/* ==========================================
+   CONTENIDO PRINCIPAL
+========================================== */
+
+.contenido-principal {
+    flex: 1;
+
+    min-width: 0;
+
+    margin-left: 260px;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100vh;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.barra-superior {
+    height: 85px;
+    min-height: 85px;
+
+    background: var(--blanco);
+
+    border-bottom: 1px solid var(--borde);
+
+    padding: 0 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.lado-izquierdo-header,
+.lado-derecho-header {
+    display: flex;
+    align-items: center;
+}
+
+.lado-izquierdo-header {
+    gap: 15px;
+}
+
+.barra-superior h1 {
+    font-size: 20.24px;
+    font-weight: 800;
+
+    letter-spacing: -0.5px;
+}
+
+.barra-superior p {
+    margin-top: 5px;
+
+    color: var(--texto-secundario);
+
+    font-size: 11.04px;
+}
+
+.lado-derecho-header {
+    gap: 25px;
+}
+
+.fecha-header {
+    color: var(--texto-secundario);
+
+    font-size: 11.04px;
+}
+
+.perfil-header {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding-left: 20px;
+
+    border-left: 1px solid var(--borde);
+}
+
+.avatar-header {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 11px;
+
+    background: var(--naranja-claro);
+    color: var(--naranja);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 12.88px;
+    font-weight: 800;
+}
+
+.perfil-header strong {
+    display: block;
+
+    font-size: 11.04px;
+    font-weight: 700;
+}
+
+.perfil-header small {
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 9.2px;
+    color: var(--texto-secundario);
+}
+
+/* BOTÓN MÓVIL */
+
+.boton-menu-movil {
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+
+    background: var(--blanco);
+
+    color: var(--texto);
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 16.56px;
+}
+
+/* ==========================================
+   CONTENIDO
+========================================== */
+
+.contenido-vista {
+    padding: 30px 35px;
+
+    flex: 1;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.pie-contenido {
+    padding: 20px 35px;
+
+    border-top: 1px solid var(--borde);
+
+    background: var(--blanco);
+
+    color: var(--texto-secundario);
+
+    font-size: 10.12px;
+}
+
+/* ==========================================
+   FONDO PARA SIDEBAR MÓVIL
+========================================== */
+
+.fondo-sidebar {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.35);
+
+    z-index: 90;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: all 0.3s ease;
+}
+
+/* ==========================================
+   RESPONSIVE TABLET
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .barra-superior {
+        padding: 0 25px;
+    }
+
+    .contenido-vista {
+        padding: 25px;
+    }
+
+    .pie-contenido {
+        padding: 20px 25px;
+    }
+
+    .lado-derecho-header {
+        gap: 15px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE MÓVIL
+========================================== */
+
+@media (max-width: 850px) {
+
+    .barra-lateral {
+        transform: translateX(-100%);
+    }
+
+    .barra-lateral.abierto {
+        transform: translateX(0);
+    }
+
+    .fondo-sidebar.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .contenido-principal {
+        margin-left: 0;
+    }
+
+    .boton-menu-movil {
+        display: flex;
+    }
+
+    .boton-cerrar-sidebar {
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        margin-left: auto;
+
+        width: 32px;
+        height: 32px;
+
+        border: none;
+        border-radius: 8px;
+
+        background: transparent;
+
+        color: var(--texto-secundario);
+
+        font-size: 22.08px;
+    }
+
+    .boton-cerrar-sidebar:hover {
+        background: var(--naranja-claro);
+        color: var(--naranja);
+    }
+
+    .barra-superior {
+        padding: 0 20px;
+    }
+
+    .contenido-vista {
+        padding: 25px 20px;
+    }
+
+    .pie-contenido {
+        padding: 18px 20px;
+    }
+}
+
+/* ==========================================
+   MÓVILES PEQUEÑOS
+========================================== */
+
+@media (max-width: 550px) {
+
+    .barra-superior {
+        height: 75px;
+        min-height: 75px;
+
+        padding: 0 15px;
+    }
+
+    .barra-superior h1 {
+        font-size: 16.56px;
+    }
+
+    .barra-superior p {
+        font-size: 9.2px;
+    }
+
+    .lado-derecho-header {
+        gap: 10px;
+    }
+
+    .fecha-header {
+        display: none;
+    }
+
+    .perfil-header {
+        padding-left: 10px;
+    }
+
+    .perfil-header strong {
+        max-width: 90px;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .contenido-vista {
+        padding: 20px 15px;
+    }
+
+    .pie-contenido {
+        padding: 15px;
+        text-align: center;
+    }
+}
+
+
+.navegacion-admin a.enlace-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.accesos-rapidos a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+
+
+/* RESTAURANT RM · PANEL ADMINISTRATIVO FINAL */
+:root{--naranja:#e94b2c;--naranja-hover:#c9361d;--naranja-claro:#fff0eb;--texto:#292522;--texto-secundario:#827a74;--fondo:#f8f7f5;--borde:#eee7e2;--sombra:0 12px 32px rgba(50,30,20,.07)}
+body.pagina-admin{background:#f8f7f5;color:#292522;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.barra-lateral{background:#fff;border-right:1px solid #eee7e2;box-shadow:5px 0 22px rgba(40,25,15,.025)}
+.marca-admin h2{font-weight:900;letter-spacing:-.7px}.marca-admin h2 span{color:#e94b2c}
+.icono-marca{background:#fff0eb;color:#e94b2c;border-radius:13px}
+.perfil-sidebar{background:#fff7f4;border:1px solid #f6e1d9;border-radius:14px}
+.avatar-admin,.avatar-header{background:#e94b2c;color:#fff}
+.navegacion-admin .titulo-navegacion{color:#a29a94;font-weight:850;letter-spacing:1.1px}
+.enlace-menu{border-radius:11px;color:#615a55;transition:.2s}
+.enlace-menu:hover{background:#fff4f0;color:#c9361d}
+.enlace-menu.activo{background:#e94b2c;color:#fff;box-shadow:0 7px 16px rgba(233,75,44,.18)}
+.boton-cerrar-sesion{border-radius:11px;color:#bd3824}
+.boton-cerrar-sesion:hover{background:#fff0eb}
+.contenido-principal{background:#f8f7f5}
+.barra-superior{background:rgba(255,255,255,.94);border-bottom:1px solid #eee7e2;backdrop-filter:blur(12px)}
+.barra-superior h1{font-weight:850;letter-spacing:-.8px;color:#292522}
+.contenido-vista{padding:28px}
+.tarjeta-indicador,.panel-dashboard,.panel,.tabla-contenedor,.contenedor-tabla{background:#fff;border:1px solid #eee7e2;border-radius:17px;box-shadow:0 9px 25px rgba(50,30,20,.045)}
+.tarjeta-indicador{transition:transform .2s,box-shadow .2s}
+.tarjeta-indicador:hover{transform:translateY(-3px);box-shadow:0 15px 30px rgba(50,30,20,.08)}
+.icono-indicador.naranja{background:#fff0eb;color:#e94b2c}
+.etiqueta-dashboard{color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);border-radius:99px}
+.bienvenida-dashboard{background:linear-gradient(120deg,#ed6547,#e94b2c 58%,#c83b23);border-radius:19px;box-shadow:0 12px 26px rgba(210,65,38,.15)}
+.bienvenida-dashboard h2{font-weight:900;letter-spacing:-.7px}
+.panel-dashboard h3{font-weight:850}
+.accesos-rapidos button{border:1px solid #f0e8e3;border-radius:12px;background:#fff}
+.accesos-rapidos button:hover{background:#fff5f1;border-color:#f0b9aa;transform:translateY(-2px)}
+.accesos-rapidos button>span{background:#fff0eb;color:#e94b2c;border-radius:10px}
+button,.boton,.btn{cursor:pointer}
+input,select,textarea{border:1px solid #e7ded8;border-radius:10px;padding:11px 13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#e94b2c;box-shadow:0 0 0 3px rgba(233,75,44,.11)}
+button[type=submit],.boton-principal,.btn-primary{background:#e94b2c;color:#fff;border:0;border-radius:10px;font-weight:800}
+button[type=submit]:hover,.boton-principal:hover,.btn-primary:hover{background:#c9361d}
+table{border-collapse:collapse;width:100%}
+th{background:#fff5f1;color:#6c4035;font-weight:850}
+td,th{border-bottom:1px solid #f0e9e5;padding:12px 14px}
+@media(max-width:850px){.contenido-vista{padding:18px}.barra-lateral{z-index:30}.barra-superior{padding:14px 18px}}
+@media(max-width:600px){.contenido-vista{padding:14px}.bienvenida-dashboard{padding:22px;flex-wrap:wrap}.rejilla-indicadores{grid-template-columns:1fr 1fr}}
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+html,body,button,input,select,textarea{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important}
+body{font-size:14.72px;color:#211c19}.muted,small{color:#514943}h1{font-size:29.44px;font-weight:850}h2{font-size:23.92px;font-weight:850}h3{font-size:18.4px;font-weight:850}button,.btn{font-size:13.8px;font-weight:800}

@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Panel de cocina | Restaurant </title>
+
+    <link rel="stylesheet" href="../css/frontend.css">
+</head>
+
+<body>
+
+    <!-- ========================================
+         ENCABEZADO
+    ========================================= -->
+
+    <header class="appbar">
+
+        <a class="brand" href="#">
+            <span>🍽 Restaurant</span> RM
+            <small>PREPARACIÓN DE PEDIDOS</small>
+        </a>
+
+        <div class="userbar">
+
+            <span class="muted" id="userName"></span>
+
+            <button class="btn secondary" id="logout">
+                Salir
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ========================================
+         CONTENIDO PRINCIPAL
+    ========================================= -->
+
+    <main class="container">
+
+        <!-- TÍTULO Y ACTUALIZACIÓN -->
+
+        <div class="page-head">
+
+            <div>
+
+                <h1>Comandas de cocina</h1>
+
+                <p class="muted">
+                    Prepara los pedidos confirmados y marca cuándo estén listos.
+                </p>
+
+            </div>
+
+            <button class="btn secondary" id="refresh">
+                ↻ Actualizar
+            </button>
+
+        </div>
+
+
+        <!-- ========================================
+             FILTROS DE COMANDAS
+        ========================================= -->
+
+        <div class="toolbar">
+
+            <button
+                class="btn secondary filter active"
+                data-filter="todos">
+
+                Todos
+
+            </button>
+
+            <button
+                class="btn secondary filter"
+                data-filter="confirmado">
+
+                Por preparar
+
+            </button>
+
+            <button
+                class="btn secondary filter"
+                data-filter="en_preparacion">
+
+                En preparación
+
+            </button>
+
+        </div>
+
+
+        <div class="toolbar staff-search">
+            <input class="search" id="orderSearch" type="search" placeholder="Buscar por mesa, pedido o producto..." aria-label="Buscar pedidos">
+        </div>
+
+        <!-- ========================================
+             LISTA DE PEDIDOS
+        ========================================= -->
+
+        <div class="grid cards" id="orders">
+
+            <div class="card loading">
+                Cargando comandas…
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ========================================
+         PIE DE PÁGINA
+    ========================================= -->
+
+    <footer class="footer-note">
+        Restaurant QR · Sistema de gestión gastronómica
+    </footer>
+
+
+    <!-- ========================================
+         ARCHIVOS JAVASCRIPT
+    ========================================= -->
+
+    <script src="../js/api.js"></script>
+    <script src="../js/cocina.js"></script>
+
+</body>
+</html>

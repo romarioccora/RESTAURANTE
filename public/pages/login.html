@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar sesión | Restaurant QR</title>
+
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/frontend.css">
+</head>
+
+<body>
+
+    <main class="contenedor-login">
+
+        <section class="banner-login">
+
+            <div class="marca-restaurante">
+
+                <div class="icono-restaurante">🍽️</div>
+
+                <h1>Restaurant <span>RM</span></h1>
+
+                <p>Una nueva experiencia gastronómica</p>
+
+            </div>
+
+            <div class="pie-banner">
+                <p>Gestiona tu restaurante de manera sencilla.</p>
+            </div>
+
+        </section>
+
+        <section class="contenido-login">
+
+            <form class="formulario-login" id="formularioLogin">
+
+                <div class="encabezado-login">
+
+                    <span class="etiqueta-login">ACCESO AL SISTEMA</span>
+
+                    <h2>Bienvenido</h2>
+
+                    <p>Ingresa tus credenciales para continuar</p>
+
+                </div>
+
+                <div class="grupo-formulario">
+
+                    <label for="correo">Correo electrónico</label>
+
+                    <input
+                        type="email"
+                        id="correo"
+                        name="correo"
+                        placeholder="ejemplo@correo.com"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+                <div class="grupo-formulario">
+
+                    <label for="contrasena">Contraseña</label>
+
+                    <div class="contenedor-contrasena">
+
+                        <input
+                            type="password"
+                            id="contrasena"
+                            name="contrasena"
+                            placeholder="Ingresa tu contraseña"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="alternarContrasena"
+                            class="boton-alternar-contrasena"
+                        >
+                            Ver
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="boton-login">
+                    Iniciar sesión
+                </button>
+
+                <p id="mensajeLogin" class="mensaje-login"></p>
+
+                <div class="pie-login">
+                    <span>Restaurant QR © 2026</span>
+                    <span>Sistema de gestión gastronómica</span>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,260 @@
+/* ==========================================
+   RESTAURANTE QR - MÓDULO PRODUCTOS
+========================================== */
+
+/* ENCABEZADO */
+
+.encabezado-productos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.encabezado-productos h2 {
+    font-size: 24px;
+}
+
+.encabezado-productos p {
+    font-size: 13px;
+    color: var(--gris);
+    margin-top: 5px;
+}
+
+/* FILTROS */
+
+.filtros-productos {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    margin-bottom: 20px;
+}
+
+.filtros-productos input,
+.filtros-productos select {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--gris-claro);
+    border-radius: 10px;
+    outline: none;
+}
+
+.filtros-productos input:focus,
+.filtros-productos select:focus {
+    border-color: var(--naranja);
+}
+
+/* TABLA */
+
+.contenedor-tabla-productos {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    overflow-x: auto;
+}
+
+.tabla-productos {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.tabla-productos th {
+    text-align: left;
+    padding: 18px;
+    font-size: 12px;
+    color: var(--gris);
+    background: #fafafa;
+    border-bottom: 1px solid var(--gris-claro);
+}
+
+.tabla-productos td {
+    padding: 18px;
+    border-bottom: 1px solid var(--gris-claro);
+    font-size: 13px;
+}
+
+.tabla-productos tbody tr:hover {
+    background: #fafafa;
+}
+
+/* PRODUCTO */
+
+.info-producto-tabla {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.imagen-producto-tabla {
+    width: 45px;
+    height: 45px;
+    background: var(--naranja-claro);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--naranja);
+}
+
+.info-producto-tabla strong {
+    display: block;
+}
+
+.info-producto-tabla small {
+    color: var(--gris);
+}
+
+/* DISPONIBILIDAD */
+
+.estado-producto {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.estado-producto.disponible {
+    background: #dcfce7;
+    color: var(--verde);
+}
+
+.estado-producto.no-disponible {
+    background: #fee2e2;
+    color: var(--rojo);
+}
+
+/* ACCIONES */
+
+.acciones-producto {
+    display: flex;
+    gap: 8px;
+}
+
+.boton-accion-producto {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 8px;
+    background: var(--fondo);
+    color: var(--gris);
+    transition: 0.2s;
+}
+
+.boton-accion-producto:hover {
+    background: var(--naranja-claro);
+    color: var(--naranja);
+}
+
+/* MODAL */
+
+.modal-producto {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 20px;
+}
+
+.contenido-modal-producto {
+    width: 100%;
+    max-width: 550px;
+    background: var(--blanco);
+    border-radius: 16px;
+    padding: 30px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.encabezado-modal-producto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.encabezado-modal-producto h3 {
+    font-size: 20px;
+}
+
+.boton-cerrar-modal-producto {
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    color: var(--gris);
+}
+
+/* FORMULARIO */
+
+.formulario-producto {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.grupo-formulario-producto {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.grupo-formulario-producto label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.grupo-formulario-producto input,
+.grupo-formulario-producto select,
+.grupo-formulario-producto textarea {
+    padding: 12px;
+    border: 1px solid var(--gris-claro);
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+}
+
+.grupo-formulario-producto input:focus,
+.grupo-formulario-producto select:focus,
+.grupo-formulario-producto textarea:focus {
+    border-color: var(--naranja);
+}
+
+.grupo-formulario-producto textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.botones-formulario-producto {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .encabezado-productos {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .filtros-productos {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contenido-modal-producto {
+        padding: 20px;
+    }
+}

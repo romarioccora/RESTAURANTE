@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Finalizar pedido | Restaurant QR</title>
+
+    <link rel="stylesheet" href="../css/frontend.css">
+</head>
+
+<body>
+
+    <!-- ========================================
+         ENCABEZADO
+    ========================================= -->
+
+    <header class="appbar">
+
+        <a class="brand" href="#">
+            <span>🍽 Restaurant</span> RM
+            <small>PAGO SEGURO</small>
+        </a>
+
+        <div class="userbar">
+
+            <span class="muted" id="userName"></span>
+
+            <button class="btn secondary" id="logout">
+                Salir
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ========================================
+         CONTENIDO PRINCIPAL
+    ========================================= -->
+
+    <main class="container">
+
+        <!-- TÍTULO -->
+
+        <div class="page-head">
+
+            <div>
+
+                <h1>Finalizar pedido</h1>
+
+                <p class="muted">
+                    Selecciona Yape, Plin o tarjeta para simular el pago de tu pedido.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ========================================
+             DATOS DEL PEDIDO Y RESUMEN
+        ========================================= -->
+
+        <div class="split">
+
+            <!-- DATOS DEL PEDIDO -->
+
+            <section class="card">
+
+                <h2>Datos del pedido</h2>
+
+                <div class="field">
+
+                    <label>
+                        Notas para el restaurante (opcional)
+                    </label>
+
+                    <textarea
+                        id="notes"
+                        rows="3"
+                        placeholder="Ej. Sin cebolla, alergias…">
+                    </textarea>
+
+                </div>
+
+
+                <!-- MÉTODO DE PAGO -->
+
+                <h3>Método de pago</h3>
+
+                <div class="field">
+
+                    <select id="method">
+
+                        <option value="yape">Yape</option>
+
+                        <option value="plin">Plin</option>
+
+                        <option value="tarjeta">Tarjeta</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- AVISO DE DEMOSTRACIÓN -->
+
+                <div class="notice">
+
+                    Modo demostración: al confirmar se simula la aprobación del pago.
+                    No se realiza ningún cobro real.
+
+                </div>
+
+
+                <!-- CONFIRMAR PEDIDO -->
+
+                <button class="btn" id="pay">
+                    Confirmar pedido
+                </button>
+
+            </section>
+
+
+            <!-- RESUMEN DEL PEDIDO -->
+
+            <aside class="card">
+
+                <h2>Resumen</h2>
+
+                <div id="summary" class="loading">
+                    Cargando…
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <!-- ========================================
+         PIE DE PÁGINA
+    ========================================= -->
+
+    <footer class="footer-note">
+        Restaurant QR · Sistema de gestión gastronómica
+    </footer>
+
+
+    <!-- ========================================
+         ARCHIVOS JAVASCRIPT
+    ========================================= -->
+
+    <script src="../js/api.js"></script>
+    <script src="../js/pago.js"></script>
+
+</body>
+</html>

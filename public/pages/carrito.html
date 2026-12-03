@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi pedido | Restaurant RM</title><link rel="stylesheet" href="../css/frontend.css">
+</head>
+<body class="cart-page">
+<header class="appbar"><a class="brand" href="menu.html"><span>🍽 Restaurant RM</span><small>EXPERIENCIA DIGITAL</small></a><div class="userbar"><span class="muted" id="userName"></span><button class="btn secondary" id="logout" type="button">Salir</button></div></header>
+<main class="container cart-container">
+  <a class="back-link" href="menu.html" id="backMenu">← Volver a la carta</a>
+  <div class="cart-title"><div><span class="eyebrow">CASI LISTO</span><h1>Tu pedido</h1><p class="muted">Revisa tus productos y ajusta las cantidades antes de continuar.</p></div><div class="cart-title-icon">🛍️</div></div>
+  <div class="cart-layout">
+    <section class="cart-panel"><div class="cart-panel-head"><div><h2>Productos seleccionados</h2><p class="muted">Tu selección para disfrutar</p></div><span class="cart-items-pill" id="count">0 productos</span></div><div id="cartItems" class="cart-items loading">Cargando tu pedido…</div><a class="continue-link" href="menu.html" id="continueShopping">＋ Agregar más productos</a></section>
+    <aside class="summary-panel"><div class="summary-top"><span class="summary-icon">🧾</span><div><h2>Resumen</h2><p>Detalle de tu compra</p></div></div><div class="summary-row"><span>Unidades</span><strong id="summaryUnits">0</strong></div><div class="summary-row"><span>Subtotal</span><strong id="subtotal">S/ 0.00</strong></div><div class="summary-row delivery-row"><span>Atención en mesa</span><strong>Incluida</strong></div><div class="summary-total"><span>Total a pagar</span><strong id="total">S/ 0.00</strong></div><button class="checkout-button" id="checkout" type="button">Continuar al pago <span>→</span></button><p class="secure-note">🔒 Tu pedido se procesa de forma segura.</p><div class="summary-help">¿Deseas cambiar algo? <a href="menu.html" id="summaryBack">Volver al menú</a></div></aside>
+  </div>
+</main><footer class="footer-note">Restaurant RM · Gracias por elegirnos</footer>
+<script src="../js/api.js"></script><script src="../js/carrito.js"></script>
+</body></html>

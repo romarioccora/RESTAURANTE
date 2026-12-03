@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Selecciona tu mesa | Restaurant RM</title>
+
+    <link rel="stylesheet" href="/css/admin/qr.css">
+</head>
+
+<body>
+
+    <header class="barra-superior">
+        <a href="#" class="marca">
+            <span class="marca-icono">🍽</span>
+            <span class="marca-texto">
+                <strong>Restaurant <b>RM</b></strong>
+                <small>CARTA DIGITAL</small>
+            </span>
+        </a>
+
+        <span class="header-mensaje">Bienvenido a nuestra experiencia digital</span>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="presentacion">
+            <div>
+                <span class="subtitulo">RESTAURANT RM</span>
+                <h1>Elige tu mesa</h1>
+                <p>Escanea el código QR y descubre nuestra carta digital.</p>
+            </div>
+
+            <div class="resumen">
+                <div class="resumen-icono">🪑</div>
+                <div class="resumen-texto">
+                    <span>Mesas disponibles</span>
+                    <strong id="totalMesas">0</strong>
+                </div>
+                <span class="resumen-estado">
+                    <span class="punto-verde"></span>
+                    Disponibles
+                </span>
+            </div>
+        </section>
+
+        <section class="seccion-mesas">
+
+            <div class="titulo-seccion">
+                <div>
+                    <h2>Nuestras mesas</h2>
+                    <p>Selecciona una mesa o escanea su código QR.</p>
+                </div>
+            </div>
+
+            <div id="cargando" class="mensaje-carga">
+                <span class="cargando-icono">⏳</span>
+                <p>Preparando nuestras mesas...</p>
+            </div>
+
+            <div id="listaMesas" class="mesas-grid"></div>
+
+            <div id="sinMesas" class="sin-mesas" hidden>
+                <span>🪑</span>
+                <h3>No hay mesas disponibles</h3>
+                <p>Por el momento no tenemos mesas habilitadas.</p>
+            </div>
+
+        </section>
+
+        <div id="mensajeNotificacion"
+             class="notificacion"
+             role="status"></div>
+
+    </main>
+
+    <footer class="pie-pagina">
+        <strong>Restaurant RM</strong>
+        <span>Gracias por visitarnos. ¡Esperamos que disfrutes tu experiencia!</span>
+    </footer>
+
+    <script src="/js/qr.js"></script>
+
+</body>
+</html>
