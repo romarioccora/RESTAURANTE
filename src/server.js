@@ -41,12 +41,25 @@ app.set('io', io);
 // INICIAR SERVIDOR
 // ========================================
 
+
 const PORT = env.port;
 
-server.listen(PORT, () => {
+server.listen(PORT, async () => {
     console.log(`Servidor funcionando en http://localhost:${PORT}`);
     console.log(`Imagenes disponibles en http://localhost:${PORT}/uploads/`);
+
+    try {
+        const db = require('./config/database');
+        const connection = await db.getConnection();
+
+        console.log('Conexion a TiDB Cloud establecida correctamente');
+
+        connection.release();
+    } catch (error) {
+        console.error('Error de conexion a TiDB Cloud:', error.message);
+    }
 });
+
 
 // ========================================
 // MANEJO DE ERRORES
