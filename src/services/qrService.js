@@ -37,14 +37,51 @@ function generarToken() {
 }
 
 // ========================================
+// OBTENER TOKEN DEL QR
+// ========================================
+
+function obtenerTokenQR(valor) {
+    const texto = String(valor || '').trim();
+
+    try {
+        const url = new URL(texto);
+
+        const token = url.searchParams.get('token');
+
+        if (token) return token;
+
+        const coincidencia = url.pathname.match(
+            /\/menu\/mesa\/([^/]+)/
+        );
+
+        if (coincidencia) {
+            return decodeURIComponent(coincidencia[1]);
+        }
+
+    } catch (error) {
+        // El valor puede ser directamente el token.
+    }
+
+    return texto;
+}
+
+// ========================================
 // CONSTRUIR DATOS DEL QR
 // ========================================
 
 async function construirQR(mesa) {
     const baseUrl = obtenerUrlBasePublica();
 
+    const token = obtenerTokenQR(mesa.codigo_qr);
+
+    if (!/^[a-fA-F0-9]{64}$/.test(token)) {
+        throw new Error(
+            `El código QR de la mesa ${mesa.nombre} no es válido`
+        );
+    }
+
     const url =
-        `${baseUrl}/menu/mesa/${encodeURIComponent(mesa.codigo_qr)}`;
+        `${baseUrl}/pages/menu.html?token=${encodeURIComponent(token)}`;
 
     const imagen = await QRCode.toDataURL(url);
 
@@ -69,7 +106,9 @@ async function generarQR(id) {
         throw new Error('Mesa no encontrada');
     }
 
-    if (!mesa.codigo_qr || mesa.codigo_qr.startsWith('QR-')) {
+    const tokenActual = obtenerTokenQR(mesa.codigo_qr);
+
+    if (!/^[a-fA-F0-9]{64}$/.test(tokenActual)) {
         const token = generarToken();
 
         await mesaModel.actualizarCodigoQR(mesa.id, token);
@@ -77,6 +116,11 @@ async function generarQR(id) {
         mesa = {
             ...mesa,
             codigo_qr: token
+        };
+    } else {
+        mesa = {
+            ...mesa,
+            codigo_qr: tokenActual
         };
     }
 
@@ -92,7 +136,9 @@ async function generarQRTodasLasMesas() {
     const resultados = [];
 
     for (let mesa of mesas) {
-        if (!mesa.codigo_qr || mesa.codigo_qr.startsWith('QR-')) {
+        const tokenActual = obtenerTokenQR(mesa.codigo_qr);
+
+        if (!/^[a-fA-F0-9]{64}$/.test(tokenActual)) {
             const token = generarToken();
 
             await mesaModel.actualizarCodigoQR(mesa.id, token);
@@ -100,6 +146,11 @@ async function generarQRTodasLasMesas() {
             mesa = {
                 ...mesa,
                 codigo_qr: token
+            };
+        } else {
+            mesa = {
+                ...mesa,
+                codigo_qr: tokenActual
             };
         }
 
@@ -122,12 +173,17 @@ async function obtenerQRTodasLasMesasPublicos() {
 
     const resultados = [];
 
-    for (const mesa of disponibles) {
-        if (!mesa.codigo_qr || mesa.codigo_qr.startsWith('QR-')) {
+    for (let mesa of disponibles) {
+        const token = obtenerTokenQR(mesa.codigo_qr);
+
+        if (!/^[a-fA-F0-9]{64}$/.test(token)) {
             continue;
         }
 
-        resultados.push(await construirQR(mesa));
+        resultados.push(await construirQR({
+            ...mesa,
+            codigo_qr: token
+        }));
     }
 
     return resultados;

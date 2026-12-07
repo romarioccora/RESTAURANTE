@@ -46,10 +46,8 @@ async function buscarMesaPorId(id) {
 async function registrarMesa(mesa) {
     const token = crypto.randomBytes(32).toString('hex');
 
-    const urlBase = obtenerUrlBase();
-
-    const codigo_qr =
-        `${urlBase}/pages/menu.html?token=${token}`;
+    // Guardar solamente el token en la base de datos.
+    const codigo_qr = token;
 
     return await mesaModel.registrarMesa({
         ...mesa,
