@@ -7,33 +7,44 @@ const mesaService = require('./mesaService');
 const menuService = require('./menuService');
 const categoriaService = require('./categoriaService');
 
-// OBTENER URL BASE
+// ========================================
+// OBTENER URL BASE PUBLICA
+// ========================================
+
 function obtenerUrlBasePublica() {
-    const dominio = process.env.RAILWAY_PUBLIC_DOMAIN;
-
-    if (dominio) {
-        return `https://${dominio}`.replace(/\/$/, '');
-    }
-
-    const configurada = process.env.CLIENT_URL;
+    const configurada =
+        process.env.URL_RESTAURANTE ||
+        process.env.RAILWAY_PUBLIC_DOMAIN ||
+        process.env.CLIENT_URL;
 
     if (configurada) {
-        return configurada.replace(/\/$/, '');
+        const url = configurada.startsWith('http')
+            ? configurada
+            : `https://${configurada}`;
+
+        return url.replace(/\/+$/, '');
     }
 
     return `http://localhost:${process.env.PORT || 3000}`;
 }
 
+// ========================================
 // GENERAR TOKEN SEGURO
+// ========================================
+
 function generarToken() {
     return crypto.randomBytes(32).toString('hex');
 }
 
+// ========================================
 // CONSTRUIR DATOS DEL QR
+// ========================================
+
 async function construirQR(mesa) {
     const baseUrl = obtenerUrlBasePublica();
 
-    const url = `${baseUrl}/menu/mesa/${encodeURIComponent(mesa.codigo_qr)}`;
+    const url =
+        `${baseUrl}/menu/mesa/${encodeURIComponent(mesa.codigo_qr)}`;
 
     const imagen = await QRCode.toDataURL(url);
 
@@ -47,7 +58,10 @@ async function construirQR(mesa) {
     };
 }
 
-// GENERAR QR DE UNA MESA (ADMINISTRADOR)
+// ========================================
+// GENERAR QR DE UNA MESA
+// ========================================
+
 async function generarQR(id) {
     let mesa = await mesaModel.buscarMesaPorId(id);
 
@@ -69,7 +83,10 @@ async function generarQR(id) {
     return construirQR(mesa);
 }
 
-// GENERAR QR DE TODAS LAS MESAS (ADMINISTRADOR)
+// ========================================
+// GENERAR QR DE TODAS LAS MESAS
+// ========================================
+
 async function generarQRTodasLasMesas() {
     const mesas = await mesaModel.obtenerMesas();
     const resultados = [];
@@ -92,7 +109,10 @@ async function generarQRTodasLasMesas() {
     return resultados;
 }
 
-// OBTENER QR EXISTENTES DE MESAS DISPONIBLES (CLIENTE)
+// ========================================
+// OBTENER QR PUBLICOS
+// ========================================
+
 async function obtenerQRTodasLasMesasPublicos() {
     const mesas = await mesaModel.obtenerMesas();
 
@@ -113,7 +133,10 @@ async function obtenerQRTodasLasMesasPublicos() {
     return resultados;
 }
 
+// ========================================
 // OBTENER MENU MEDIANTE QR
+// ========================================
+
 async function obtenerMenuPorQR(token) {
     const mesa = await mesaService.buscarMesaPorCodigoQR(token);
 
