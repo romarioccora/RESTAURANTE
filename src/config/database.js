@@ -1,7 +1,12 @@
 
 const mysql = require('mysql2/promise');
 const fs = require('fs');
+const path = require('path');
 const env = require('./env');
+
+// Ruta del certificado SSL
+const rutaCertificado = process.env.DB_SSL_CA_PATH ||
+    path.join(process.env.USERPROFILE || '', 'Documents', 'ca.pem');
 
 const pool = mysql.createPool({
     host: env.database.host,
@@ -11,9 +16,7 @@ const pool = mysql.createPool({
     database: env.database.name,
 
     ssl: {
-        ca: fs.readFileSync(
-            process.env.DB_SSL_CA_PATH || '/etc/secrets/ca.pem'
-        ),
+        ca: fs.readFileSync(rutaCertificado),
         rejectUnauthorized: true
     },
 
