@@ -322,3 +322,38 @@ input,select,textarea{font-size:16px!important;color:#211c19}
 #products .product-body p{font-size:15px!important;color:#514943!important}
 #products .price{font-size:23px!important}
 @media(max-width:700px){body{font-size:16px}.category-chip{font-size:14px!important;padding:10px 13px!important}#products .product-body h3{font-size:18px!important}#products .product-body p{font-size:14px!important}}
+
+
+
+/* LOGIN CENTRADO SIN BANNER */
+
+.contenedor-login {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.contenido-login {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
+
+.formulario-login {
+    width: 100%;
+    max-width: 470px;
+}
+
+@media (max-width: 480px) {
+    .contenedor-login {
+        padding: 15px;
+    }
+
+    .formulario-login {
+        padding: 26px 22px;
+    }
+}
